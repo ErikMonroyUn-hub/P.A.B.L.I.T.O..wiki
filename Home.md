@@ -88,7 +88,7 @@ La primera versión funcional (producto mínimo viable) comprenderá la integrac
 
 El prototipo tendrá un propósito educativo y de monitoreo preliminar. No medirá por sí solo todos los nutrientes, minerales ni la fertilidad del suelo. Para esos aspectos se necesitarían sensores específicos, pruebas de laboratorio o análisis complementarios. En investigaciones sobre agroecosistemas del Tolima se mencionan, además, el carbono orgánico y la respiración basal como indicadores de calidad y salud del suelo.
 
-### Paso 5. Requerimientos funcionales
+## Paso 5. Requerimientos funcionales
 
 RF1 & El sistema debe leer las variables de humedad, pH y temperatura mediante los sensores conectados al ESP32. & En una prueba de banco se muestran las tres lecturas, sin dejar campos vacíos. 
 RF2 & El ESP32 debe convertir las señales recibidas en valores digitales y aplicar la calibración definida para cada sensor. & Cada lectura se presenta con su unidad o escala correspondiente. 
@@ -96,7 +96,7 @@ RF3 & El sistema debe registrar cada medición con fecha y hora y permitir consu
 
 Estos requerimientos corresponden a la versión inicial. La transmisión inalámbrica puede incorporarse posteriormente si no forma parte de la primera integración.
 
-### Paso 6. Requerimientos no funcionales
+## Paso 6. Requerimientos no funcionales
 
 Los requerimientos no funcionales establecen condiciones de calidad y restricciones que debe cumplir el dispositivo para resultar útil durante su utilización en campo.
 
@@ -107,7 +107,7 @@ RNF4 -- Legibilidad y actualización & Las lecturas deben mostrarse con el nombr
 
 Los valores de dos horas de autonomía y cinco segundos de actualización son metas propuestas para evaluar el prototipo; no representan resultados ya comprobados.
 
-### Paso 7. Evaluar la viabilidad de los requerimientos
+## Paso 7. Evaluar la viabilidad de los requerimientos
 
 _Prototipo académico y producto final_
 
@@ -131,7 +131,7 @@ _Prototipo académico y producto final_
 
 **Evaluación general.** El prototipo se considera técnicamente viable como herramienta educativa de monitoreo preliminar, siempre que se limite a las variables planteadas y se verifique su funcionamiento mediante pruebas. En cambio, su uso como instrumento de diagnóstico confiable para decisiones agrícolas requeriría calibración, validación en campo, análisis complementarios y acompañamiento de especialistas. Por tanto, no debe presentarse como diagnóstico definitivo de fertilidad ni como sustituto de los análisis de laboratorio.
 
-### Paso 8. Model Canvas
+## Paso 8. Model Canvas
 
 Socios clave & Universidad y docentes; agrónomos; productores rurales; proveedores de sensores; laboratorios de suelos, como el IGAC. 
 Actividades clave & Diseñar y ensamblar el dispositivo; programar y calibrar; realizar pruebas en parcelas; registrar datos; capacitar y documentar. 
