@@ -21,7 +21,7 @@ El alcance inicial es académico y demostrativo: integrar los sensores, procesar
 
 El proyecto se desarrolla mediante un equipo de trabajo con responsabilidades distribuidas entre el diseño físico, la programación, la integración electrónica, las pruebas y la documentación. Esta división permite organizar las tareas y reunir los conocimientos necesarios para construir y evaluar la estación de monitoreo.
 
-### Integrante & Rol & Responsabilidades
+**_Integrante & Rol & Responsabilidades_**
 
 Erik Monroy: Diseño físico y prototipado & Modelado funcional, arquitectura de la carcasa y ergonomía para trabajo de campo. 
 
