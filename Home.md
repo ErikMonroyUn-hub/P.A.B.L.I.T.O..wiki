@@ -8,7 +8,7 @@ _Propuesta de innovación ambiental para Ibagué y el departamento del Tolima_
 _Noviembre de 2026_
 
 
-_Resumen del proyecto_
+**_Resumen del proyecto_**
 
 
 El proyecto propone diseñar y construir una estación portátil de bajo costo para realizar mediciones preliminares de humedad, pH, temperatura y minerales en suelos afectados por incendios forestales. La iniciativa busca aportar información local que permita observar cambios en las condiciones del suelo y acompañar los procesos de recuperación y restauración.
