@@ -70,7 +70,7 @@ De esta manera, el prototipo no pretende resolver por sí solo la degradación d
 
 Se propone construir una estación portátil de monitoreo que permita medir directamente en terreno tres variables del suelo: humedad, pH y temperatura. El dispositivo estará diseñado para trasladarse entre parcelas y registrar mediciones in situ. Un microcontrolador ESP32 recibirá las señales de los sensores, las procesará y preparará los valores para su visualización y registro.
 
-###_Componente y función dentro del prototipo_
+### _Componente y función dentro del prototipo_
 
 Sensor de humedad & Identificar si el sustrato retiene agua, está seco o presenta condiciones favorables para la germinación. 
 Sensor de pH & Estimar la acidez o alcalinidad del suelo, variable relacionada con la disponibilidad de nutrientes. 
