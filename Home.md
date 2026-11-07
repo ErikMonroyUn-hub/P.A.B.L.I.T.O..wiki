@@ -1,5 +1,5 @@
 
-**#  PROPUESTA ACADÉMICA**
+**  PROPUESTA ACADÉMICA**
 
 ## MONITOREAR LA SALUD DEL SUELO
 
@@ -22,17 +22,17 @@ El proyecto se desarrolla mediante un equipo de trabajo con responsabilidades di
 
 # Integrante & Rol & Responsabilidades |
 
-Erik Monroy| & Diseño físico y prototipado & Modelado funcional, arquitectura de la carcasa y ergonomía para trabajo de campo. |
+Erik Monroy & Diseño físico y prototipado & Modelado funcional, arquitectura de la carcasa y ergonomía para trabajo de campo. |
 
-Stiven| Programación e integración & Procesamiento de datos, comunicación y despliegue inicial de variables. |
+Stiven Programación e integración & Procesamiento de datos, comunicación y despliegue inicial de variables. |
 
-Sara Martínez| Programación y firmware & Integración del microcontrolador ESP32 y captura de señales analógicas. |
+Sara Martínez Programación y firmware & Integración del microcontrolador ESP32 y captura de señales analógicas. |
 
-Luis Cortes| Diseño y pruebas & Protección operativa de los sensores y adaptación a las condiciones del terreno. |
+Luis Cortes Diseño y pruebas & Protección operativa de los sensores y adaptación a las condiciones del terreno. |
 
-Andrés Avellaneda| Diseño de producto & Estructuración física de los componentes y usabilidad para el productor rural. |
+Andrés Avellaneda Diseño de producto & Estructuración física de los componentes y usabilidad para el productor rural. |
 
-Simón Cediel| Rol por definir & Articulación técnica, apoyo en validaciones de campo y documentación. |
+Simón Cediel Rol por definir & Articulación técnica, apoyo en validaciones de campo y documentación. |
 
 # Paso 2. Identificar la problemática local
 
