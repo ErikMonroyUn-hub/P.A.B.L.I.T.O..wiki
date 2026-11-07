@@ -3,9 +3,10 @@
 
 # Monitorear la salud de los suelos 
 
-##     Propuesta de innovación ambiental para Ibagué y el departamento del Tolima
+_Propuesta de innovación ambiental para Ibagué y el departamento del Tolima_
 
-##     Noviembre de 2026
+_Noviembre de 2026_
+
 
 _Resumen del proyecto_
 
