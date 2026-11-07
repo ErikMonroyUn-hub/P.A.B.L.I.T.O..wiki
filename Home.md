@@ -1,7 +1,7 @@
 
 **PROPUESTA ACADÉMICA**
 
-# MONITOREAR LA SALUD DEL SUELO
+# Monitorear la salud de los suelos 
 
 ##     Propuesta de innovación ambiental para Ibagué y el departamento del Tolima
 
