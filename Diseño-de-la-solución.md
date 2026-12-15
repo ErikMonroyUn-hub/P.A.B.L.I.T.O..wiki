@@ -90,3 +90,70 @@ flowchart TB
 Describe el ciclo completo de ingeniería ejecutado para **PABLITO**, desde la conceptualización del problema en terrenos oligotróficos quemados hasta la integración con la plataforma web y la validación final.
 
 ```mermaid
+flowchart TD
+    F1(["<b>Fase 1: Definición del Problema y Alcance</b><br/>Estudio de suelos oligotróficos posincendio<br/>Definición de 4 indicadores clave: Temp, pH, Humedad y EC"]) --> F2
+
+    F2["<b>Fase 2: Selección e Ingenierización de Sensores</b><br/>Elección de 4 sensores: DS18B20, Sonda pH, Capacitivo v1.2 y HD-38<br/>Formulación matemática para obtener EC a partir del sensor HD-38"] --> F3
+
+    F3["<b>Fase 3: Prototipado y Acondicionamiento en Protoboard</b><br/>Cálculo de pull-up (4.7 kΩ) y divisor de tensión (10 kΩ)<br/>Pruebas de adquisición en MicroPython sobre ESP32"] --> F4
+
+    F4{"¿Lecturas estables y<br/>correlación EC validada?"}
+    F4 -- "No (Recalibrar curvas)" --> F3
+    F4 -- "Sí" --> F5
+
+    F5["<b>Fase 4: Diseño de Esquemático y PCB en KiCad</b><br/>Creación de huella custom para J5019 (Librerias.pretty)<br/>Integración de portabatería 18650, pistas y verificación DRC"] --> F6
+
+    F6["<b>Fase 5: Ensamblaje de Hardware</b><br/>Soldadura de componentes en PCB definitiva<br/>Conexión de los 4 sensores y módulo J5019"] --> F7
+
+    F7["<b>Fase 6: Firmware Final e Integración Web</b><br/>Implementación de algoritmos de lectura en MicroPython<br/>Despliegue y enlace con [https://p-a-b-l-i-t-o.netlify.app/](https://p-a-b-l-i-t-o.netlify.app/)"] --> F8
+
+    F8{"¿Cumple todos los<br/>requerimientos técnicos?"}
+    F8 -- "Ajustes menores" --> F7
+    F8 -- "Sí" --> F9(["<b>Fase 7: Proyecto Finalizado y Operativo</b><br/>PABLITO validado en campo y conectado a plataforma web"])
+
+    style F1 fill:#1f6feb,stroke:#58a6ff,color:#ffffff
+    style F9 fill:#238636,stroke:#3fb950,color:#ffffff
+```
+
+---
+
+## 4. Impacto Ambiental y Acciones de Mitigación
+
+### Balance Ambiental de PABLITO
+
+**Impacto Positivo (Restauración de Terrenos Oligotróficos Posincendio):**
+* **Prevención de sobre-fertilización:** Los terrenos oligotróficos son naturalmente pobres en nutrientes y muy sensibles a alteraciones químicas. Medir con precisión el **pH** y la **conductividad eléctrica (EC)** evita aplicar dosis excesivas de cal agrícola o fertilizantes que podrían intoxicar la microbiota nativa y contaminar fuentes hídricas por escorrentía.
+* **Gestión hídrica focalizada:** Al separar la medición de humedad real (sensor **capacitivo v1.2**) de la concentración salina (sensor **HD-38**), la plataforma **[https://p-a-b-l-i-t-o.netlify.app/](https://p-a-b-l-i-t-o.netlify.app/)** permite identificar zonas con estrés hídrico real frente a zonas con acumulación de cenizas, optimizando el riego de restauración.
+* **Optimización de hardware:** Utilizar el sensor **HD-38** mediante modelado matemático para estimar la EC elimina la necesidad de adquirir e integrar una quinta sonda industrial de conductividad, reduciendo el consumo de materiales electrónicos y metales pesados.
+
+**Impactos Negativos Potenciales del Ciclo de Vida:**
+1. **Generación de Residuos Electrónicos (RAEE):** Descarte inadecuado de la PCB, el ESP32 o sensores desgastados tras campañas prolongadas en suelos abrasivos.
+2. **Riesgo Electroquímico de Batería:** Degradación o daño mecánico de la celda **Li-Ion 18650** durante el transporte o trabajo en campo.
+3. **Corrosión del Sensor Resistivo (HD-38):** Al operar mediante paso de corriente directa/pulsada en suelos húmedos con ceniza, sus pistas sufren electrólisis progresiva, liberando trazas metálicas si no se controla el ciclo de lectura.
+4. **Riesgo de Derrame en Sonda de pH:** Fractura del bulbo de vidrio y liberación de la solución interna de cloruro de potasio ($KCl$).
+
+---
+
+### Matriz de Riesgos y Acciones de Mitigación
+
+| Aspecto Ambiental | Riesgo Identificado | Acción de Mitigación Implementada / Propuesta |
+| :--- | :--- | :--- |
+| **Control de Electrólisis (HD-38)** | Degradación de las pistas del sensor resistivo y liberación de iones metálicos al suelo al medir EC. | **Alimentación pulsada por GPIO:** El ESP32 energiza el sensor HD-38 únicamente durante los milisegundos exactos de muestreo y lo apaga inmediatamente después, multiplicando su vida útil y evitando electrólisis continua. |
+| **Gestión Energética** | Residuos tóxicos por uso de baterías desechables. | Uso de **celda recargable Li-Ion 18650** gestionada por el módulo **J5019**, eliminando pilas alcalinas descartables e incorporando modos de bajo consumo (*Deep Sleep*). |
+| **Reducción de Componentes** | Mayor huella de fabricación por exceso de sondas. | **Fusión sensorial matemática:** Aprovechamiento del HD-38 para calcular EC junto al capacitivo v1.2, reduciendo el hardware a solo 4 sensores sin sacrificar variables de diagnóstico. |
+| **Integridad de Sondas** | Rotura del electrodo de vidrio del sensor de pH en suelos pedregosos posincendio. | Uso obligatorio de capuchón protector con solución de almacenamiento durante el traslado y protocolo de punzonado previo del suelo antes de insertar la sonda. |
+| **Encapsulado y Fin de Vida (RAEE)** | Acumulación de plásticos y chatarra electrónica al concluir el proyecto. | Carcasa modular desmontable (sin adhesivos permanentes) y uso de **headers/borneras en la PCB** para recuperar el ESP32 y el módulo J5019; disposición de sensores agotados en puntos certificados RAEE. |
+
+### Esquema de Economía Circular y Mitigación en Campo
+
+```mermaid
+flowchart LR
+    M1["<b>1. Ecodiseño y Reducción</b><br/>Solo 4 sensores (EC calculada vía HD-38)<br/>PCB modular con headers reutilizables"] --> M2
+    M2["<b>2. Muestreo Pulsado y Energía Limpia</b><br/>Lectura intermitente anticorrosión<br/>Celda 18650 recargable con J5019"] --> M3
+    M3["<b>3. Diagnóstico Ecológico Preciso</b><br/>Análisis en p-a-b-l-i-t-o.netlify.app<br/>Cero sobre-fertilización en suelo oligotrófico"] --> M4
+    M4["<b>4. Cierre de Ciclo (RAEE)</b><br/>Recuperación de ESP32 y J5019<br/>Disposición segura de sensores agotados"]
+    M4 -. "Reutilización de módulos" .-> M1
+
+    style M1 fill:#238636,stroke:#3fb950,color:#ffffff
+    style M3 fill:#1f6feb,stroke:#58a6ff,color:#ffffff
+```
