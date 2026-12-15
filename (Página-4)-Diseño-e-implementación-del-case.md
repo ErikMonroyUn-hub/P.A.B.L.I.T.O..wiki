@@ -6,7 +6,7 @@
 <img width="382" height="358" alt="image" src="https://github.com/user-attachments/assets/99f64b16-2285-4663-bdfe-cddd9988e315" />
 
 
-#Diseño final PLA
+# Diseño final PLA
 
 <img width="412" height="345" alt="image" src="https://github.com/user-attachments/assets/0a4a291d-48a7-40e1-b9da-9166a8ea9598" />
 
