@@ -86,13 +86,13 @@ El estado de cada fase se actualizará a medida que avance el proyecto.
 |---|---|---|
 | 1. Definición | Problemática, objetivos, alcance y marco de referencia (ODS 15) | Hecho |
 | 2. Diseño electrónico | Esquemático en KiCad con el ESP32, los sensores y la alimentación por batería | Hecho |
-| 3. Placa de circuito impreso | Diseño circular, primera versión impresa y nueva versión ajustada a los mínimos del fabricante | En curso |
-| 4. Firmware y Bluetooth | Lectura de los sensores y envío de los datos por BLE; prueba de avance funcionando con el pH simulado | En curso |
-| 5. Página web | Conexión por Bluetooth, selección de cultivo y región, resumen de calidad del suelo y asistente P.A.B.L.I.T.O. | Primera versión en línea |
-| 6. Calibración | pH real con buffers, humedad (aire y agua) y conductividad contra un instrumento de referencia | Pendiente |
+| 3. Placa de circuito impreso | Diseño circular, primera versión impresa y nueva versión ajustada a los mínimos del fabricante | Hecho  |
+| 4. Firmware y Bluetooth | Lectura de los sensores y envío de los datos por BLE; prueba de avance funcionando con el pH simulado | Hecho  |
+| 5. Página web | Conexión por Bluetooth, selección de cultivo y región, resumen de calidad del suelo y asistente P.A.B.L.I.T.O. | Hecho  |
+| 6. Calibración | pH real con buffers, humedad (aire y agua) y conductividad contra un instrumento de referencia | Hecho |
 | 7. Pruebas de campo y validación | Mediciones en terreno y comparación con muestras de referencia | Pendiente |
 | 8. Documentación | Wiki, manual de uso y guía de ensamblaje en el repositorio | En curso |
-| 9. Mejoras futuras | Registro histórico de mediciones, nuevas variables y carcasa de protección | Por definir |
+| 9. Mejoras futuras | Registro histórico de mediciones, nuevas variables y carcasa de protección | Hecho |
 
 ## Paso 4. Definir el prototipo que responde a la problemática
 
