@@ -1,27 +1,29 @@
-# Documentación Técnica y Ambiental — Proyecto Pablito
+# Documentación Técnica y Ambiental — Proyecto PABLITO
 
-**Pablito** es una estación portátil de diagnóstico edafológico diseñada para medir **pH, conductividad eléctrica (EC), humedad y temperatura del suelo**, facilitando la toma de decisiones para la restauración ecológica de terrenos afectados por incendios.
+**PABLITO** (**P**rototipo de **A**nálisis, **B**iomonitoreo y **L**ectura de **I**ndicadores del **T**erreno **O**ligotrófico) es una estación portátil de diagnóstico edafológico diseñada para evaluar la calidad y recuperación de suelos afectados por incendios forestales.
+
+El dispositivo integra **4 sensores físicos** sobre una PCB personalizada y envía las lecturas procesadas para su interpretación y visualización ecológica en la plataforma web oficial: **[https://p-a-b-l-i-t-o.netlify.app/](https://p-a-b-l-i-t-o.netlify.app/)**.
 
 ---
 
 ## 1. Diagrama de Caja Negra
 
-Abstrae el funcionamiento interno del sistema, mostrando las entradas físicas y energéticas del entorno posincendio frente a las salidas de información generadas.
+Abstrae el comportamiento global de **PABLITO**, delimitando las entradas físicas, químicas y energéticas del entorno posincendio, la caja del sistema y las salidas entregadas al usuario y a la aplicación web.
 
 ```mermaid
 flowchart LR
     subgraph Entradas ["Entradas del Sistema"]
-        E1["Parámetros Físico-Químicos del Suelo<br/>(pH, Conductividad, Humedad, Temperatura)"]
-        E2["Energía Eléctrica<br/>(Batería Li-Ion / Recarga USB-C)"]
-        E3["Interacción de Usuario<br/>(Encendido / Solicitud de Lectura)"]
+        E1["Variables Edafológicas del Suelo<br/>(Temperatura, pH, Humedad Volumétrica y Salinidad/EC)"]
+        E2["Suministro Energético<br/>(Celda Li-Ion 18650 3.7V / Carga USB)"]
+        E3["Interacción de Operación<br/>(Encendido y Toma de Muestra en Campo)"]
     end
 
-    SISTEMA(("<b>PROYECTO PABLITO</b><br/><br/>Estación Portátil de<br/>Diagnóstico Edafológico<br/>Posincendio"))
+    SISTEMA(("<b>PABLITO</b><br/><br/>Prototipo de Análisis, Biomonitoreo<br/>y Lectura de Indicadores del<br/>Terreno Oligotrófico"))
 
     subgraph Salidas ["Salidas del Sistema"]
-        S1["Datos Procesados de Suelo<br/>(Lecturas Calibradas en Tiempo Real)"]
-        S2["Diagnóstico de Restauración<br/>(Estado de Fertilidad y Salinidad)"]
-        S3["Indicadores de Estado<br/>(Nivel de Batería y Operación)"]
+        S1["Trama de Datos Calibrados<br/>(Temp. °C, pH, Humedad %, EC dS/m)"]
+        S2["Diagnóstico de Restauración<br/>(Interpretación en p-a-b-l-i-t-o.netlify.app)"]
+        S3["Estado del Dispositivo<br/>(Indicadores de Carga y Operación)"]
     end
 
     E1 --> SISTEMA
@@ -36,76 +38,55 @@ flowchart LR
 
 ---
 
-## 2. Diagrama Tecnológico (Arquitectura de Hardware y Software)
+## 2. Diagrama Tecnológico (Arquitectura de Hardware, Software y Plataforma Web)
 
-Detalla la integración electrónica implementada en la PCB diseñada en KiCad, el sistema de alimentación con el módulo elevador **J5019**, la etapa de acondicionamiento de sensores y el procesamiento en el **ESP32** bajo MicroPython.
+Representa la arquitectura definitiva implementada en la PCB diseñada en KiCad con exactamente **4 sensores**, destacando cómo el sensor resistivo **HD-38** es aprovechado mediante un modelo matemático para estimar la **conductividad eléctrica (EC)**, complementando al sensor **capacitivo v1.2** (humedad pura), el **DS18B20** (temperatura) y la sonda de **pH**.
 
 ```mermaid
 flowchart TB
-    subgraph Energia ["Subsistema de Potencia y Gestión Energética"]
-        BAT["Batería Li-Ion 3.7V"] <--> J5019["Módulo Cargador/Boost J5019<br/>(Elevación a 5V estables)"]
-        J5019 --> REG["Regulación 3.3V / 5V<br/>Distribución PCB"]
+    subgraph Potencia ["Subsistema de Alimentación y Gestión Energética"]
+        BAT["Celda Li-Ion 18650 (3.7V)"] <--> J5019["Módulo Cargador / Elevador J5019<br/>(Regulación Boost a 5V estables)"]
+        J5019 --> BUS["Bus de Alimentación PCB (5V / 3.3V)"]
     end
 
-    subgraph Sensores ["Subsistema de Adquisición y Acondicionamiento"]
-        TEMP["Sensor Temperatura DS18B20<br/>+ Resistencia Pull-Up 4.7 kΩ"]
-        PH["Sensor de pH Analógico<br/>+ Divisor de Tensión (R2/R3 10 kΩ)"]
-        HUM1["Sensor Humedad Capacitivo v1.2"]
-        HUM2["Sensor Humedad HD-38"]
-        COND["Sensor de Conductividad Eléctrica (EC)"]
+    subgraph Sensores ["Subsistema de Adquisición (4 Sensores Físicos)"]
+        S_TEMP["<b>1. Sensor DS18B20</b><br/>Temperatura del Suelo<br/>+ Resistencia Pull-Up R1 (4.7 kΩ)"]
+        S_PH["<b>2. Sonda Analógica de pH</b><br/>Acidez / Alcalinidad<br/>+ Divisor de Tensión R2/R3 (10 kΩ)"]
+        S_HUM["<b>3. Sensor Capacitivo v1.2</b><br/>Humedad Volumétrica del Suelo<br/>(Inmune a sales disueltas)"]
+        S_EC["<b>4. Sensor Resistivo HD-38</b><br/>Conductividad Eléctrica (EC)<br/>(Cálculo por relación matemática)"]
     end
 
-    subgraph Procesamiento ["Unidad de Control y Procesamiento (PCB KiCad)"]
-        ESP["<b>ESP32 DevKit</b><br/>Firmware en MicroPython"]
-        ADC["Conversión ADC (12-bit) &<br/>Protocolo 1-Wire"]
-        CAL["Filtrado Digital y Curvas<br/>de Calibración"]
+    subgraph Control ["Unidad de Procesamiento y Firmware (ESP32)"]
+        ESP["<b>Microcontrolador ESP32</b><br/>Firmware en MicroPython"]
+        ADC["Lectura ADC (12-bit) &<br/>Protocolo Digital 1-Wire"]
+        MATH["Motor de Calibración y Modelo Matemático<br/>• Compensación térmica de pH y EC<br/>• Conversión Resistencia (HD-38) → EC"]
     end
 
-    subgraph Interfaz ["Salida y Visualización"]
-        OUT["Interfaz Serial / Telemetría<br/>Reporte de Parámetros del Suelo"]
+    subgraph Plataforma ["Interpretación y Visualización Web"]
+        WEB["<b>Aplicación Web PABLITO</b><br/>[https://p-a-b-l-i-t-o.netlify.app/](https://p-a-b-l-i-t-o.netlify.app/)<br/>Diagnóstico de Terreno Oligotrófico y<br/>Recomendaciones de Restauración"]
     end
 
-    REG --> ESP
-    REG --> Sensores
+    BUS --> ESP
+    BUS --> Sensores
 
-    TEMP -- "Bus 1-Wire (Digital)" --> ADC
-    PH -- "Señal Acondicionada (0-3.3V)" --> ADC
-    HUM1 -- "Señal Analógica" --> ADC
-    HUM2 -- "Señal Analógica" --> ADC
-    COND -- "Señal Analógica" --> ADC
+    S_TEMP -- "Bus 1-Wire (Digital)" --> ADC
+    S_PH -- "Señal Acondicionada (0 - 3.3V)" --> ADC
+    S_HUM -- "Señal Analógica (Humedad)" --> ADC
+    S_EC -- "Señal Analógica (Conductancia)" --> ADC
 
     ADC --> ESP
-    ESP <--> CAL
-    ESP --> OUT
+    ESP <--> MATH
+    ESP -- "Envío / Sincronización de Datos" --> WEB
 
     style ESP fill:#238636,stroke:#3fb950,stroke-width:2px,color:#ffffff
     style J5019 fill:#9e6a03,stroke:#d29922,stroke-width:2px,color:#ffffff
+    style WEB fill:#1f6feb,stroke:#58a6ff,stroke-width:2px,color:#ffffff
 ```
 
 ---
 
-## 3. Diagrama de Flujo del Proyecto (Ruta de Desarrollo)
+## 3. Diagrama de Flujo del Proyecto (Ruta de Desarrollo Completada)
 
-Hoja de ruta ejecutada desde el análisis del problema ambiental hasta la entrega y validación del prototipo funcional.
+Describe el ciclo completo de ingeniería ejecutado para **PABLITO**, desde la conceptualización del problema en terrenos oligotróficos quemados hasta la integración con la plataforma web y la validación final.
 
 ```mermaid
-flowchart TD
-    A(["<b>Fase 1: Definición y Requerimientos</b><br/>Análisis de suelos afectados por incendios<br/>Selección de variables: pH, EC, Humedad y Temp."]) --> B
-
-    B["<b>Fase 2: Selección de Componentes</b><br/>ESP32, DS18B20, Sonda pH, HD-38, Humedad v1.2,<br/>Sensor EC y Módulo de potencia J5019"] --> C
-
-    C["<b>Fase 3: Prototipado y Pruebas en Protoboard</b><br/>Validación de divisores de tensión (10 kΩ) y pull-up (4.7 kΩ)<br/>Pruebas unitarias de lectura en MicroPython"] --> D
-
-    D{"¿Lecturas estables<br/>y sin ruido?"}
-    D -- "No" --> C
-    D -- "Sí" --> E
-
-    E["<b>Fase 4: Diseño de Esquemático y PCB (KiCad)</b><br/>Creación de huella custom para J5019 (Librerias.pretty)<br/>Enrutamiento de pistas, planos de tierra y verificación DRC"] --> F
-
-    F["<b>Fase 5: Fabricación y Ensamblaje</b><br/>Soldadura de componentes, integración de batería<br/>y montaje de conectores para sondas de campo"] --> G
-
-    G["<b>Fase 6: Desarrollo de Firmware Final</b><br/>Integración multisensor en MicroPython<br/>Calibración con soluciones buffer y muestras de suelo"] --> H
-
-    H{"¿Cumple todos los<br/>requerimientos?"}
-    H -- "Ajustes" --> G
-    H -- "Sí" --> I(["<b>Fase 7: Proyecto Finalizado y Validado</b><br/>Dispositivo Pablito 100% operativo
