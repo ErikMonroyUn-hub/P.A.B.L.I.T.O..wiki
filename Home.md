@@ -21,7 +21,7 @@ El alcance inicial es académico y demostrativo: integrar los sensores, procesar
 
 Erik Monroy: Diseño físico y prototipado & Modelado funcional, arquitectura de la carcasa y ergonomía para trabajo de campo. 
 
-Diego: Programación e integración & Procesamiento de datos, comunicación y despliegue inicial de variables. 
+Diego Rodríguez: Programación e integración & Procesamiento de datos, comunicación y despliegue inicial de variables. 
 
 Sara Martínez: Programación y firmware & Integración del microcontrolador ESP32 y captura de señales analógicas. 
 
@@ -31,41 +31,6 @@ Andrés Avellaneda: Diseño de producto & Estructuración física de los compone
 
 Simón Cediel: Rol por definir & Articulación técnica, apoyo en validaciones de campo y documentación. |
 
-## Paso 2. Identificar la problemática local
-
-_Contexto de los incendios forestales_
-
-Un incendio forestal es un fuego no controlado que se extiende por bosques, pastizales u otras zonas con vegetación. Puede originarse por causas naturales, como la caída de rayos, o por actividades humanas, como fogatas mal apagadas y colillas de cigarrillos. Las altas temperaturas, los vientos fuertes y la baja humedad favorecen su propagación. El cambio climático también puede incrementar la frecuencia y gravedad de estos eventos.
-
-La presentación del proyecto señala que durante 2026 la crisis ambiental en el Tolima puso de manifiesto la urgencia de mitigar los incendios forestales. Allí se reporta un aumento del 164\,% y episodios que se extendieron por más de 50 días, asociados a El Niño y a la sequía, con afectaciones sobre la biodiversidad, la infraestructura y la salud. También se presentan cifras de 100.000 hectáreas para Colombia y 70.000 hectáreas para el Tolima. Estas cifras se conservan como datos consignados en la presentación y requieren una fuente estadística verificable antes de su publicación definitiva.
-
-_Efectos sobre el suelo_
-
-Después de un incendio, el fuego puede alterar las propiedades físicas, químicas, biológicas y mineralógicas del suelo. Entre sus posibles consecuencias se encuentran la disminución de la diversidad de microorganismos, la reducción de la infiltración del agua y el aumento de la erosión. Estos cambios pueden dificultar la regeneración de la vegetación y afectar el uso agrícola posterior del terreno.
-
-La presentación indica que el Instituto Geográfico Agustín Codazzi (IGAC) recomienda analizar muestras de las zonas afectadas para estimar su recuperación y orientar la regeneración vegetal. En el contexto del Tolima, se identifica la necesidad de contar con datos que ayuden a reconocer cuándo un suelo presenta condiciones más favorables para iniciar procesos de recuperación o volver a cultivarse.
-
-_Población y territorio afectados_
-
-La problemática se concentra en las zonas rurales de Ibagué y otros municipios del Tolima expuestos a incendios forestales. Puede afectar a productores rurales, asociaciones campesinas, viveros y proyectos de restauración, además de los ecosistemas y comunidades que dependen de ellos. La dificultad principal abordada por el proyecto es la falta de mediciones accesibles y periódicas que permitan observar las condiciones del suelo después del fuego.
-
-_Relevancia de la problemática_
-
-Contar con información básica y comparable puede apoyar el seguimiento de los suelos afectados y contribuir a decisiones de restauración. Sin embargo, una lectura aislada de humedad, pH o temperatura no basta para determinar la fertilidad ni para autorizar una siembra. La información debe interpretarse junto con observaciones de campo, muestras de referencia y asesoría especializada.
-
-## Paso 3. Seleccionar un marco de referencia global y justificar su relación
-
-El proyecto se articula con el Objetivo de Desarrollo Sostenible 15 (ODS 15), orientado a proteger, restaurar y promover el uso sostenible de los ecosistemas terrestres. En particular, se relaciona con la Meta 15.3, que aborda la lucha contra la desertificación, la rehabilitación de tierras y suelos degradados y la aspiración de lograr un mundo sin degradación del suelo.
-
-La relación entre el ODS 15 y la problemática local se concreta en tres aportes. Primero, el dispositivo permite observar cambios en el suelo después de un incendio mediante mediciones de humedad, pH y temperatura. Segundo, el registro de estas variables puede ofrecer indicadores preliminares para acompañar el seguimiento de la recuperación y orientar la necesidad de evaluaciones complementarias. Tercero, la información obtenida puede aportar evidencia local para apoyar iniciativas de restauración en Ibagué y el Tolima.
-
-De esta manera, el prototipo no pretende resolver por sí solo la degradación del suelo, sino ofrecer una herramienta de monitoreo preliminar que contribuya a los procesos de observación y recuperación de los ecosistemas terrestres.
-
-## Paso 4. Definir el prototipo que responde a la problemática
-
-**_Solución propuesta_**
-
-Se propone construir una estación portátil de monitoreo que permita medir directamente en terreno tres variables del suelo: humedad, pH y temperatura. El dispositivo estará diseñado para trasladarse entre parcelas y registrar mediciones in situ. Un microcontrolador ESP32 recibirá las señales de los sensores, las procesará y preparará los valores para su visualización y registro.
 
 **_Componente y función dentro del prototipo_**
 
