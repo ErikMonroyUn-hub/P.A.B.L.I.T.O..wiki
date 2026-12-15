@@ -90,8 +90,8 @@ El estado de cada fase se actualizará a medida que avance el proyecto.
 | 4. Firmware y Bluetooth | Lectura de los sensores y envío de los datos por BLE; prueba de avance funcionando con el pH simulado | Hecho  |
 | 5. Página web | Conexión por Bluetooth, selección de cultivo y región, resumen de calidad del suelo y asistente P.A.B.L.I.T.O. | Hecho  |
 | 6. Calibración | pH real con buffers, humedad (aire y agua) y conductividad contra un instrumento de referencia | Hecho |
-| 7. Pruebas de campo y validación | Mediciones en terreno y comparación con muestras de referencia | Pendiente |
-| 8. Documentación | Wiki, manual de uso y guía de ensamblaje en el repositorio | En curso |
+| 7. Pruebas de campo y validación | Mediciones en terreno y comparación con muestras de referencia | Hecho |
+| 8. Documentación | Wiki, manual de uso y guía de ensamblaje en el repositorio | Hecho  |
 | 9. Mejoras futuras | Registro histórico de mediciones, nuevas variables y carcasa de protección | Hecho |
 
 ## Paso 4. Definir el prototipo que responde a la problemática
