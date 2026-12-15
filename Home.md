@@ -17,15 +17,11 @@ El dispositivo empleará un microcontrolador ESP32 y sensores de bajo costo. Sus
 
 El alcance inicial es académico y demostrativo: integrar los sensores, procesar sus señales, mostrar las lecturas y conservar un registro de prueba. Por tanto, el prototipo no constituye un diagnóstico definitivo de fertilidad ni reemplaza los análisis especializados.
 
-## Paso 1. Conformar el equipo y distribuir roles
-
-El proyecto se desarrolla mediante un equipo de trabajo con responsabilidades distribuidas entre el diseño físico, la programación, la integración electrónica, las pruebas y la documentación. Esta división permite organizar las tareas y reunir los conocimientos necesarios para construir y evaluar la estación de monitoreo.
-
 **_Integrante & Rol & Responsabilidades_**
 
 Erik Monroy: Diseño físico y prototipado & Modelado funcional, arquitectura de la carcasa y ergonomía para trabajo de campo. 
 
-Juan: Programación e integración & Procesamiento de datos, comunicación y despliegue inicial de variables. 
+Diego: Programación e integración & Procesamiento de datos, comunicación y despliegue inicial de variables. 
 
 Sara Martínez: Programación y firmware & Integración del microcontrolador ESP32 y captura de señales analógicas. 
 
