@@ -25,7 +25,7 @@ El proyecto se desarrolla mediante un equipo de trabajo con responsabilidades di
 
 Erik Monroy: Diseño físico y prototipado & Modelado funcional, arquitectura de la carcasa y ergonomía para trabajo de campo. 
 
-Stiven: Programación e integración & Procesamiento de datos, comunicación y despliegue inicial de variables. 
+Juan: Programación e integración & Procesamiento de datos, comunicación y despliegue inicial de variables. 
 
 Sara Martínez: Programación y firmware & Integración del microcontrolador ESP32 y captura de señales analógicas. 
 
