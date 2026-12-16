@@ -1,4 +1,4 @@
-# Diseño e implementación de software (Página 6)
+# Diseño e implementación de software (Página 6):
 
 Esta sección documenta el software del prototipo **P.A.B.L.I.T.O.** para el monitoreo preliminar de suelos afectados por incendios forestales en Ibagué y el Tolima, organizando el flujo de tareas, las pruebas unitarias, la comunicación con otras interfaces y el ecosistema de herramientas utilizadas.
 
